@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Agau | A Prayer of Remembrance</title>
+    <style>
+        :root {
+            --bg-color: #050505; 
+            --agau-accent: #ffffff; 
+            --code-color: rgba(255, 255, 255, 0.08);
+            --amad-glow: rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--agau-accent);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Moving Code Background */
+        .code-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: var(--code-color);
+            line-height: 1.5;
+            pointer-events: none;
+            user-select: none;
+            overflow: hidden;
+            z-index: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            animation: drift 60s linear infinite;
+        }
+
+        @keyframes drift {
+            from { transform: translateY(0); }
+            to { transform: translateY(-50%); }
+        }
+
+        /* Content Container */
+        .card {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Forming Name Effect */
+        .forming-name {
+            font-size: 3.5rem;
+            font-weight: 200;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            animation: assemble 3s ease-out forwards;
+        }
+
+        @keyframes assemble {
+            0% { letter-spacing: 40px; opacity: 0; filter: blur(10px); }
+            100% { letter-spacing: 15px; opacity: 1; filter: blur(0); }
+        }
+
+        /* AMAD Vision Pulse */
+        .company-vision {
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 8px;
+            color: var(--amad-glow);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); color: #fff; }
+        }
+
+        .romantic-intro {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 50px;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        /* Play Button */
+        .play-trigger {
+            width: 80px;
+            height: 80px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.02);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .play-trigger:active {
+            transform: scale(0.9);
+            background-color: #fff;
+            color: #000;
+        }
+
+        .status {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Code Layer -->
+    <div class="code-bg" id="codeLayer"></div>
+
+    <div class="card">
+        <div class="name-container">
+            <h1 class="forming-name">AGAU</h1>
+            <div class="company-vision">AMAD</div>
+        </div>
+        
+        <p class="romantic-intro">"Hey Agau, I made this for you for easy remembrance and pray."</p>
+
+        <div class="play-trigger" id="playBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </div>
+
+        <p class="status" id="statusText">TAP TO BEGIN</p>
+    </div>
+
+    <script>
+        // 1. Generate Moving Code Background
+        const codeLayer = document.getElementById('codeLayer');
+        const codeSnippets = [
+            "const love = Infinity;",
+            "function AMAD() { return 'Success'; }",
+            "if (Agau) { pray(); }",
+            "while(true) { support(); }",
+            "build(NileUnit);",
+            "let vision = 'Grand';",
+            "protect(Agau.heart);",
+            "system.licensing.STRAT_UI;",
+            "AMAD.growth = 100%;"
+        ];
+
+        for (let i = 0; i < 50; i++) {
+            const span = document.createElement('span');
+            span.innerText = codeSnippets[Math.floor(Math.random() * codeSnippets.length)] + " ";
+            codeLayer.appendChild(span);
+        }
+
+        // 2. Audio/Prayer Logic
+        const playBtn = document.getElementById('playBtn');
+        const statusText = document.getElementById('statusText');
+
+        const prayerText = `
+            Hey Agau, I made this for you for easy remembrance and pray. 
+            'The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you; the Lord turn his face toward you and give you peace.' 
+            Heavenly Father, I lift Agau up to You today. I pray specifically for her dream company, A, M, A, D. 
+            I pray for it and believe in it with all my heart. Grant her the wisdom to lead and the favor to see A, M, A, D rise. 
+            Father, remind her that she is never alone. I will be there whenever you need me, Agau—to support you, to love you, and to build beside you. 
+            Let Your love be her foundation and my love be her strength. Protect her, guide her, and keep her in Your perfect peace. Amen.
+        `;
+
+        function speak() {
+            window.speechSynthesis.cancel(); // Stop any current speech
+            
+            const msg = new SpeechSynthesisUtterance(prayerText);
+            const voices = window.speechSynthesis.getVoices();
+            
+            // Setup voice properties
+            msg.rate = 0.85; // Calming speed
+            msg.pitch = 1.0;
+            
+            // Prefer a deeper male voice if available (like 'Daniel' or 'Google English')
+            const selectedVoice = voices.find(v => v.name.includes('Daniel') || v.name.includes('Male')) || voices[0];
+            msg.voice = selectedVoice;
+
+            msg.onstart = () => { statusText.innerText = "IN PRAYER..."; };
+            msg.onend = () => { statusText.innerText = "AMEN."; };
+
+            window.speechSynthesis.speak(msg);
+        }
+
+        playBtn.addEventListener('click', () => {
+            speak();
+        });
+
+        // Fix for mobile voice loading
+        window.speechSynthesis.onvoiceschanged = () => {
+            window.speechSynthesis.getVoices();
+        };
+    </script>
+</body>
+</html>
